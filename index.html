@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نادي النور الرياضي | لوحة الإحصائيات والبطولات (2008 - 2016)</title>
+    <!-- خطوط عربية حديثة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        noor: {
+                            dark: '#0a1428',
+                            navy: '#101d3b',
+                            maroon: '#6d1218',
+                            maroonDark: '#520c11',
+                            maroonLight: '#8a1c24',
+                            silver: '#d1d5db',
+                            slate: '#f1f5f9'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f4f7fb;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 selection:bg-noor-navy selection:text-white">
+
+    <!-- الشريط العلوي -->
+    <header class="bg-gradient-to-l from-noor-dark via-noor-navy to-noor-maroonDark text-white shadow-xl sticky top-0 z-40 border-b-4 border-noor-silver">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3.5 gap-4">
+                <!-- الشعار والعنوان -->
+                <div class="flex items-center gap-3.5">
+                    <div class="relative group bg-white/10 backdrop-blur-sm p-1 rounded-2xl border border-white/25 shadow-lg shrink-0">
+                        <!-- الشعار الرسمي المرفق مباشرة -->
+                        <img id="club-exact-logo-img"
+                             src="IMG_6316_2.jpeg"
+                             alt="شعار فريق النور الرياضي"
+                             onerror="this.onerror=null; this.src='IMG_6316.jpeg';"
+                             class="w-12 h-14 sm:w-14 sm:h-16 object-contain rounded-xl drop-shadow">
+                        <label title="رفع أو استبدال صورة الشعار" class="cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-1.5 -left-1.5 w-6 h-6 rounded-full bg-noor-navy text-white border border-white/40 flex items-center justify-center text-[10px] shadow">
+                            <i class="fa-solid fa-camera"></i>
+                            <input type="file" accept="image/*" class="hidden" onchange="uploadClubLogo(event)">
+                        </label>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-extrabold text-noor-silver tracking-wide">كرة القدم • الفئات السنية (2008 - 2016)</span>
+                            <button type="button" onclick="toggleOwnerMode()" id="owner-mode-btn" title="تأسس 1416هـ" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/15 text-white border border-white/25 font-bold hover:bg-white/25 transition">
+                                تأسس 1416هـ
+                            </button>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white mt-0.5">
+                            فريق النور الرياضي
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- قائمة التنقل الرئيسية -->
+                <nav class="flex items-center bg-noor-dark/75 p-1.5 rounded-2xl border border-white/15 overflow-x-auto no-scrollbar">
+                    <button onclick="switchSection('overview')" id="nav-overview" class="nav-btn flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-noor-maroon text-white shadow-sm whitespace-nowrap">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>نظرة عامة والفئات</span>
+                    </button>
+                    <button onclick="switchSection('matches')" id="nav-matches" class="nav-btn flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-200 hover:text-white whitespace-nowrap">
+                        <i class="fa-solid fa-futbol"></i>
+                        <span>المباريات الرئيسية</span>
+                    </button>
+                    <button onclick="switchSection('scorers')" id="nav-scorers" class="nav-btn flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-200 hover:text-white whitespace-nowrap">
+                        <i class="fa-solid fa-fire text-amber-400"></i>
+                        <span>الهدافون</span>
+                    </button>
+                    <button onclick="switchSection('players')" id="nav-players" class="nav-btn flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-200 hover:text-white whitespace-nowrap">
+                        <i class="fa-solid fa-users"></i>
+                        <span>اللاعبون</span>
+                    </button>
+                    <button onclick="switchSection('lineups')" id="nav-lineups" class="nav-btn flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-200 hover:text-white whitespace-nowrap">
+                        <i class="fa-solid fa-shirt"></i>
+                        <span>التشكيلات الرئيسية</span>
+                    </button>
+                    <button onclick="switchSection('tournaments')" id="nav-tournaments" class="nav-btn flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-200 hover:text-white whitespace-nowrap">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span>البطولات</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- نافذة إدخال رمز المالك -->
+    <div id="owner-passcode-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+            <div class="bg-gradient-to-l from-noor-dark to-noor-navy text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="text-base sm:text-lg font-black">وضع المالك</h3>
+                <button type="button" onclick="closeOwnerPasscodeModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="verifyOwnerPasscode(event)" class="p-6 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-600 font-bold">أدخل الرمز السري لفتح أدوات التعديل:</p>
+                <input type="password" id="owner-passcode-input" inputmode="numeric" required placeholder="أدخل الرمز السري" class="w-full text-center tracking-widest text-base font-extrabold bg-slate-50 border-2 border-slate-200 focus:border-noor-navy rounded-xl px-4 py-2.5 outline-none">
+                <p id="owner-passcode-error" class="hidden text-xs font-extrabold text-rose-600 text-center">الرمز السري غير صحيح، حاول مرة أخرى.</p>
+                <button type="submit" class="w-full py-3 bg-noor-maroon hover:bg-noor-maroonDark text-white font-black rounded-xl shadow-md transition">
+                    دخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- شريط اختيار الفئة السنية (2008 إلى 2016) -->
+    <div class="bg-white border-b border-slate-200 shadow-sm sticky top-[96px] lg:top-[92px] z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- الفئات السنية -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <span class="text-xs font-extrabold text-slate-500 whitespace-nowrap ml-1">
+                    <i class="fa-solid fa-layer-group text-noor-maroon ml-1"></i>الفئة السنية:
+                </span>
+                <div id="age-filter-container" class="flex items-center gap-1.5">
+                    <!-- يتم التوليد بواسطة JavaScript -->
+                </div>
+            </div>
+
+            <div class="text-xs font-bold text-noor-maroon bg-rose-50 px-3 py-1.5 rounded-xl border border-rose-100 flex items-center gap-1.5">
+                <i class="fa-solid fa-futbol"></i>
+                <span id="active-filter-summary">كرة القدم • جميع الفئات (الكبار + 2008 - 2016)</span>
+                <span class="text-slate-300">|</span>
+                <span class="text-noor-navy font-extrabold">المعلومات مأخوذة من تاريخ 16 ديسمبر 2026</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+        <!-- ========================================================= -->
+        <!-- 1. قسم نظرة عامة ومقارنة الفئات (2008 - 2016) -->
+        <!-- ========================================================= -->
+        <section id="section-overview" class="app-section fade-in space-y-7">
+
+            <!-- بطاقات المؤشرات الرئيسية (KPIs) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50 text-noor-navy flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">إجمالي المباريات</p>
+                        <p id="kpi-total-matches" class="text-2xl sm:text-3xl font-black text-noor-dark mt-0.5">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">عدد الانتصارات</p>
+                        <p id="kpi-total-wins" class="text-2xl sm:text-3xl font-black text-emerald-600 mt-0.5">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-percent"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">نسبة الفوز العامة</p>
+                        <p id="kpi-win-rate" class="text-2xl sm:text-3xl font-black text-noor-navy mt-0.5">0%</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">الألقاب والبطولات</p>
+                        <p id="kpi-total-titles" class="text-2xl sm:text-3xl font-black text-purple-700 mt-0.5">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة بطاقات الفئات السنية (2008 إلى 2016) -->
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-noor-dark flex items-center gap-2">
+                            <i class="fa-solid fa-users-rectangle text-amber-500"></i>
+                            إحصائيات الفئات (الكبار و 2008 - 2016)
+                        </h2>
+                        <p class="text-sm text-slate-500 mt-0.5">عدد المباريات، السجل (فوز/تعادل/خسارة)، ونسبة الفوز لكل فئة</p>
+                    </div>
+                </div>
+
+                <div id="age-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- يتم توليد بطاقات الفئات هنا -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. قسم إحصائيات المباريات الرئيسية -->
+        <!-- ========================================================= -->
+        <section id="section-matches" class="app-section hidden fade-in space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-noor-dark flex items-center gap-2">
+                        <i class="fa-solid fa-star text-noor-maroon"></i>
+                        سجل المباريات الرئيسية
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-0.5">يتم عرض المباريات الرئيسية والحاسمة فقط (اضغط على أي مباراة لعرض الإحصائيات الكاملة)</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openAddMatchModal()" class="px-4 py-2.5 bg-noor-maroon hover:bg-noor-maroonDark text-white text-xs sm:text-sm font-extrabold rounded-2xl shadow-sm transition flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>إضافة مباراة رئيسية</span>
+                    </button>
+                    <!-- بحث سريع في المباريات -->
+                    <div class="relative w-full sm:w-64">
+                        <input type="text" id="match-search-input" oninput="renderMatchesList()" placeholder="ابحث باسم الخصم أو البطولة..." class="w-full bg-white border border-slate-200 focus:border-noor-navy rounded-2xl pr-10 pl-4 py-2.5 text-sm outline-none shadow-sm transition">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div id="matches-list-container" class="grid grid-cols-1 gap-4">
+                <!-- يتم توليد قائمة المباريات هنا -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2.5 قسم هدافي المباريات (جميع الفئات) -->
+        <!-- ========================================================= -->
+        <section id="section-scorers" class="app-section hidden fade-in space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-noor-dark flex items-center gap-2">
+                        <i class="fa-solid fa-fire text-amber-500"></i>
+                        قائمة هدافي المباريات
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-0.5">ترتيب هدافي فريق النور الرياضي في جميع المباريات حسب الفئة المختارة</p>
+                </div>
+                <span id="scorers-total-goals-badge" class="text-xs font-extrabold bg-amber-100 text-amber-800 px-4 py-2 rounded-xl border border-amber-200">
+                    إجمالي الأهداف: 0
+                </span>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-extrabold text-slate-500">
+                                <th class="py-3.5 px-4">الترتيب</th>
+                                <th class="py-3.5 px-4">اللاعب</th>
+                                <th class="py-3.5 px-4">الفئة</th>
+                                <th class="py-3.5 px-4">المركز</th>
+                                <th class="py-3.5 px-4 text-center">الأهداف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scorers-table-body" class="divide-y divide-slate-100 text-sm font-bold text-slate-700">
+                            <!-- يتم التوليد بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2.6 قسم اللاعبين وإمكانية إضافة صور للاعبين -->
+        <!-- ========================================================= -->
+        <section id="section-players" class="app-section hidden fade-in space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-noor-dark flex items-center gap-2">
+                        <i class="fa-solid fa-users text-noor-navy"></i>
+                        قائمة لاعبي فريق النور
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-0.5">يمكنك إضافة لاعب جديد أو الضغط على أيقونة الكاميرا لرفع وتحديث صورة أي لاعب</p>
+                </div>
+                <button onclick="openAddPlayerModal()" class="px-5 py-2.5 bg-noor-maroon hover:bg-noor-maroonDark text-white text-sm font-extrabold rounded-2xl shadow-md transition flex items-center justify-center gap-2 shrink-0">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>إضافة لاعب جديد</span>
+                </button>
+            </div>
+
+            <div id="players-sections-container" class="space-y-8">
+                <!-- يتم توليد أقسام اللاعبين لكل فئة بشكل مستقل هنا -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2.7 قسم التشكيلات الرئيسية (9 لاعبين - خطة 3-2-3) -->
+        <!-- ========================================================= -->
+        <section id="section-lineups" class="app-section hidden fade-in space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-noor-dark flex items-center gap-2">
+                        <i class="fa-solid fa-shirt text-noor-navy"></i>
+                        التشكيلات الرئيسية
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-0.5">التشكيلة الأساسية المكونة من 9 لاعبين في الملعب بخطة 3-2-3 لكل فئة (إدخال وتعديل يدوي)</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openEditLineupModal()" class="px-4 py-2.5 bg-noor-maroon hover:bg-noor-maroonDark text-white text-xs sm:text-sm font-extrabold rounded-2xl shadow-sm transition flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>تحديد / تعديل تشكيلة الفئة</span>
+                    </button>
+                    <span id="lineup-formation-badge" class="text-xs font-extrabold bg-blue-100 text-noor-navy px-4 py-2 rounded-xl border border-blue-200">
+                        فئة الكبار • 9 لاعبين • الخطة: 3 - 2 - 3
+                    </span>
+                </div>
+            </div>
+
+            <div id="lineup-pitch-container">
+                <!-- يتم توليد ملعب التشكيلة بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. قسم البطولات القادمة والسابقة -->
+        <!-- ========================================================= -->
+        <section id="section-tournaments" class="app-section hidden fade-in space-y-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <h2 class="text-base sm:text-lg font-black text-noor-dark">إدارة البطولات يدوياً</h2>
+                    <p class="text-xs text-slate-500">أضف البطولات القادمة والسابقة وإنجازات فريق النور حسب كل فئة</p>
+                </div>
+                <button onclick="openAddTournamentModal()" class="px-4 py-2.5 bg-noor-maroon hover:bg-noor-maroonDark text-white text-xs sm:text-sm font-extrabold rounded-xl shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>إضافة بطولة</span>
+                </button>
+            </div>
+
+            <!-- البطولات القادمة -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl sm:text-2xl font-black text-noor-dark flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-plus text-emerald-600"></i>
+                        البطولات القادمة
+                    </h2>
+                    <span id="upcoming-count-badge" class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">0 بطولات</span>
+                </div>
+                <div id="upcoming-tournaments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- يتم التوليد هنا -->
+                </div>
+            </div>
+
+            <!-- البطولات السابقة -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl sm:text-2xl font-black text-noor-dark flex items-center gap-2">
+                        <i class="fa-solid fa-medal text-amber-500"></i>
+                        البطولات السابقة والإنجازات
+                    </h2>
+                    <span id="past-count-badge" class="text-xs font-extrabold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">0 بطولات</span>
+                </div>
+                <div id="past-tournaments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- يتم التوليد هنا -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة تفاصيل إحصائيات المباراة (Modal) -->
+    <div id="match-detail-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-6 fade-in">
+            <div class="bg-gradient-to-l from-noor-dark to-noor-navy text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span id="modal-match-meta" class="text-xs font-bold text-amber-400"></span>
+                    <h3 class="text-lg font-black mt-0.5">التقرير الإحصائي للمباراة</h3>
+                </div>
+                <button onclick="closeMatchModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <!-- النتيجة الرئيسية -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 flex items-center justify-between gap-4 text-center">
+                    <div class="flex-1">
+                        <div class="w-12 h-12 mx-auto rounded-xl bg-noor-navy text-amber-400 flex items-center justify-center font-black text-lg mb-2">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <p class="font-black text-slate-800 text-sm sm:text-base">نادي النور</p>
+                        <p id="modal-noor-age" class="text-xs text-slate-500 font-bold"></p>
+                    </div>
+
+                    <div class="px-4">
+                        <div id="modal-match-score" class="text-3xl sm:text-4xl font-black text-noor-dark tracking-wider">0 - 0</div>
+                        <span id="modal-match-result-badge" class="inline-block mt-2 text-xs font-black px-3 py-1 rounded-full"></span>
+                    </div>
+
+                    <div class="flex-1">
+                        <div class="w-12 h-12 mx-auto rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center font-black text-lg mb-2">
+                            <i class="fa-solid fa-flag"></i>
+                        </div>
+                        <p id="modal-opponent-name" class="font-black text-slate-800 text-sm sm:text-base"></p>
+                        <p class="text-xs text-slate-500 font-bold">الفريق الخصم</p>
+                    </div>
+                </div>
+
+                <!-- تفاصيل إضافية -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                    <div class="bg-blue-50/70 p-3 rounded-2xl border border-blue-100">
+                        <p class="text-[11px] text-slate-500 font-bold">البطولة</p>
+                        <p id="modal-tournament" class="text-xs font-extrabold text-noor-navy mt-1"></p>
+                    </div>
+                    <div class="bg-amber-50/70 p-3 rounded-2xl border border-amber-100">
+                        <p class="text-[11px] text-slate-500 font-bold">نجم المباراة</p>
+                        <p id="modal-mvp" class="text-xs font-extrabold text-amber-800 mt-1"></p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                        <p class="text-[11px] text-slate-500 font-bold">تاريخ المباراة</p>
+                        <p id="modal-date" class="text-xs font-extrabold text-slate-700 mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- أشرطة الإحصائيات التفصيلية -->
+                <div class="space-y-4">
+                    <h4 class="font-black text-slate-800 text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-chart-simple text-noor-navy"></i>
+                        مقارنة الأداء الإحصائي في المباراة
+                    </h4>
+                    <div id="modal-stats-bars" class="space-y-3.5"></div>
+                </div>
+
+                <!-- الخط الزمني للمباراة -->
+                <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/90 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-black text-slate-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-clock-rotate-left text-noor-maroon"></i>
+                            الخط الزمني للمباراة
+                        </h4>
+                        <span id="modal-timeline-count" class="text-[11px] font-extrabold bg-white text-noor-navy px-2.5 py-1 rounded-lg border border-slate-200">0 أحداث</span>
+                    </div>
+
+                    <div id="modal-timeline-list" class="space-y-2"></div>
+
+                    <form onsubmit="addMatchTimelineEvent(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-2 border-t border-slate-200/80">
+                        <input type="text" id="timeline-minute-input" required placeholder="الدقيقة (مثال: 24')" class="sm:col-span-3 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-noor-navy">
+                        <select id="timeline-type-input" class="sm:col-span-3 bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold outline-none focus:border-noor-navy">
+                            <option value="goal">هدف للنور</option>
+                            <option value="opp_goal">هدف للخصم</option>
+                            <option value="yellow">بطاقة صفراء</option>
+                            <option value="red">بطاقة حمراء</option>
+                            <option value="sub">تبديل</option>
+                            <option value="note">حدث</option>
+                        </select>
+                        <input type="text" id="timeline-desc-input" required placeholder="وصف الحدث..." class="sm:col-span-4 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-noor-navy">
+                        <button type="submit" class="sm:col-span-2 bg-noor-maroon hover:bg-noor-maroonDark text-white text-xs font-extrabold rounded-xl px-3 py-2 transition">
+                            إضافة
+                        </button>
+                    </form>
+                </div>
+
+                <!-- تشكيلة النور في هذه المباراة -->
+                <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/90 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-black text-slate-800 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-shirt text-noor-navy"></i>
+                            تشكيلة النور في المباراة
+                        </h4>
+                        <button type="button" onclick="toggleMatchLineupEditor()" class="text-xs font-extrabold text-noor-navy bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-xl border border-blue-200 transition">
+                            <i class="fa-solid fa-pen-to-square ml-1"></i>
+                            تعديل تشكيلة المباراة
+                        </button>
+                    </div>
+
+                    <div id="modal-match-lineup-display" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+
+                    <form id="modal-match-lineup-form" onsubmit="saveMatchLineup(event)" class="hidden space-y-3 pt-3 border-t border-slate-200">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-extrabold text-slate-600 mb-1">الخطة / النظام</label>
+                                <input type="text" id="match-lineup-formation-input" placeholder="مثال: 3 - 2 - 3" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-noor-navy">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-extrabold text-slate-600 mb-1">المدرب في المباراة</label>
+                                <input type="text" id="match-lineup-coach-input" placeholder="اسم المدرب..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs outline-none focus:border-noor-navy">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">أسماء وأرقام لاعبي النور في المباراة (لاعب في كل سطر — مثال: 9 - سالم الدوسري)</label>
+                            <textarea id="match-lineup-players-textarea" rows="5" placeholder="1 - الحارس&#10;2 - مدافع&#10;9 - مهاجم" class="w-full bg-white border border-slate-200 rounded-xl p-3 text-xs outline-none focus:border-noor-navy"></textarea>
+                        </div>
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" onclick="toggleMatchLineupEditor(false)" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-200 hover:bg-slate-300 transition">إلغاء</button>
+                            <button type="submit" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-noor-navy hover:bg-noor-dark text-white transition">حفظ تشكيلة المباراة</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة لاعب جديد مع رفع صورة -->
+    <div id="add-player-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden my-6 fade-in">
+            <div class="bg-gradient-to-l from-noor-dark to-noor-navy text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="text-lg font-black">إضافة لاعب جديد</h3>
+                <button onclick="closeAddPlayerModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitNewPlayer(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-600 mb-1">اسم اللاعب <span class="text-rose-500">*</span></label>
+                    <input type="text" id="new-player-name" required placeholder="مثال: عبدالله القحطاني" class="w-full bg-slate-50 border border-slate-200 focus:border-noor-navy rounded-xl px-4 py-2.5 text-sm outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">الفئة <span class="text-rose-500">*</span></label>
+                        <select id="new-player-age" required class="w-full bg-slate-50 border border-slate-200 focus:border-noor-navy rounded-xl px-3 py-2.5 text-sm font-bold outline-none">
+                            <option value="الكبار">الكبار</option>
+                            <option value="2008-2009-2010">2008-2009-2010</option>
+                            <option value="2011-2012">2011-2012</option>
+                            <option value="2013-2014-2015">2013-2014-2015</option>
+                            <option value="2015-2016">2015-2016</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">رقم القميص</label>
+                        <input type="number" id="new-player-number" min="1" max="99" value="10" class="w-full bg-slate-50 border border-slate-200 focus:border-noor-navy rounded-xl px-3 py-2.5 text-sm font-bold outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">المركز</label>
+                        <select id="new-player-position" class="w-full bg-slate-50 border border-slate-200 focus:border-noor-navy rounded-xl px-3 py-2.5 text-sm font-bold outline-none">
+                            <option value="مهاجم">مهاجم</option>
+                            <option value="وسط">وسط</option>
+                            <option value="مدافع">مدافع</option>
+                            <option value="حارس مرمى">حارس مرمى</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">الأهداف المسجلة</label>
+                        <input type="number" id="new-player-goals" min="0" value="0" class="w-full bg-slate-50 border border-slate-200 focus:border-noor-navy rounded-xl px-3 py-2.5 text-sm font-bold outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-600 mb-1">صورة اللاعب (اختياري)</label>
+                    <input type="file" id="new-player-photo" accept="image/*" class="w-full text-xs text-slate-500 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-blue-50 file:text-noor-navy hover:file:bg-blue-100">
+                </div>
+                <button type="submit" class="w-full py-3 bg-noor-maroon hover:bg-noor-maroonDark text-white font-black rounded-xl shadow-md transition">
+                    حفظ وإضافة اللاعب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة مباراة رئيسية يدوياً -->
+    <div id="add-match-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-6 fade-in">
+            <div class="bg-gradient-to-l from-noor-dark to-noor-navy text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="text-lg font-black">إضافة مباراة رئيسية يدوياً</h3>
+                <button onclick="closeAddMatchModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitNewMatch(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">الفئة <span class="text-rose-500">*</span></label>
+                        <select id="new-match-age" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold outline-none">
+                            <option value="الكبار">الكبار</option>
+                            <option value="2008-2009-2010">2008-2009-2010</option>
+                            <option value="2011-2012">2011-2012</option>
+                            <option value="2013-2014-2015">2013-2014-2015</option>
+                            <option value="2015-2016">2015-2016</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">النتيجة <span class="text-rose-500">*</span></label>
+                        <select id="new-match-result" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold outline-none">
+                            <option value="win">فوز</option>
+                            <option value="draw">تعادل</option>
+                            <option value="loss">خسارة</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-600 mb-1">اسم الفريق الخصم <span class="text-rose-500">*</span></label>
+                    <input type="text" id="new-match-opponent" required placeholder="اكتب اسم الخصم..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none">
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">أهداف النور</label>
+                        <input type="number" id="new-match-noor-score" min="0" value="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">أهداف الخصم</label>
+                        <input type="number" id="new-match-opp-score" min="0" value="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold outline-none">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">التاريخ</label>
+                        <input type="date" id="new-match-date" value="2026-12-16" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">البطولة</label>
+                        <input type="text" id="new-match-tournament" placeholder="اسم البطولة..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">نجم المباراة</label>
+                        <input type="text" id="new-match-mvp" placeholder="اسم اللاعب..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none">
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3 bg-noor-maroon hover:bg-noor-maroonDark text-white font-black rounded-xl shadow-md transition">
+                    حفظ المباراة الرئيسية
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تعديل التشكيلة الأساسية (9 لاعبين - 3-2-3) -->
+    <div id="edit-lineup-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-6 fade-in">
+            <div class="bg-gradient-to-l from-noor-dark to-noor-navy text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="text-lg font-black">تحديد تشكيلة الفئة (9 لاعبين • خطة 3-2-3)</h3>
+                <button onclick="closeEditLineupModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitLineupUpdate(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">الفئة</label>
+                        <select id="lineup-edit-age" onchange="loadLineupFormValues()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold outline-none">
+                            <option value="الكبار">الكبار</option>
+                            <option value="2008-2009-2010">2008-2009-2010</option>
+                            <option value="2011-2012">2011-2012</option>
+                            <option value="2013-2014-2015">2013-2014-2015</option>
+                            <option value="2015-2016">2015-2016</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">المدرب المسؤول</label>
+                        <input type="text" id="lineup-edit-coach" placeholder="اسم المدرب..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none">
+                    </div>
+                </div>
+
+                <div class="space-y-2 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <p class="text-xs font-black text-noor-navy">حارس المرمى (1)</p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="text" id="gk-name" placeholder="اسم الحارس" class="col-span-2 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs outline-none">
+                        <input type="number" id="gk-num" min="1" max="99" placeholder="رقم" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold outline-none">
+                    </div>
+                </div>
+
+                <div class="space-y-2 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <p class="text-xs font-black text-noor-navy">خط الدفاع (3 لاعبين)</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div class="flex gap-1"><input type="text" id="def1-name" placeholder="مدافع 1" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none"><input type="number" id="def1-num" min="1" max="99" placeholder="#" class="w-14 bg-white border border-slate-200 rounded-lg px-1.5 py-1.5 text-xs font-bold outline-none"></div>
+                        <div class="flex gap-1"><input type="text" id="def2-name" placeholder="مدافع 2" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none"><input type="number" id="def2-num" min="1" max="99" placeholder="#" class="w-14 bg-white border border-slate-200 rounded-lg px-1.5 py-1.5 text-xs font-bold outline-none"></div>
+                        <div class="flex gap-1"><input type="text" id="def3-name" placeholder="مدافع 3" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none"><input type="number" id="def3-num" min="1" max="99" placeholder="#" class="w-14 bg-white border border-slate-200 rounded-lg px-1.5 py-1.5 text-xs font-bold outline-none"></div>
+                    </div>
+                </div>
+
+                <div class="space-y-2 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <p class="text-xs font-black text-noor-navy">خط الوسط (2 لاعب)</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="flex gap-1"><input type="text" id="mid1-name" placeholder="وسط 1" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none"><input type="number" id="mid1-num" min="1" max="99" placeholder="#" class="w-14 bg-white border border-slate-200 rounded-lg px-1.5 py-1.5 text-xs font-bold outline-none"></div>
+                        <div class="flex gap-1"><input type="text" id="mid2-name" placeholder="وسط 2" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none"><input type="number" id="mid2-num" min="1" max="99" placeholder="#" class="w-14 bg-white border border-slate-200 rounded-lg px-1.5 py-1.5 text-xs font-bold outline-none"></div>
+                    </div>
+                </div>
+
+                <div class="space-y-2 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <p class="text-xs font-black text-noor-navy">خط الهجوم (3 لاعبين)</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div class="flex gap-1"><input type="text" id="fwd1-name" placeholder="مهاجم 1" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none"><input type="number" id="fwd1-num" min="1" max="99" placeholder="#" class="w-14 bg-white border border-slate-200 rounded-lg px-1.5 py-1.5 text-xs font-bold outline-none"></div>
+                        <div class="flex gap-1"><input type="text" id="fwd2-name" placeholder="مهاجم 2" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none"><input type="number" id="fwd2-num" min="1" max="99" placeholder="#" class="w-14 bg-white border border-slate-200 rounded-lg px-1.5 py-1.5 text-xs font-bold outline-none"></div>
+                        <div class="flex gap-1"><input type="text" id="fwd3-name" placeholder="مهاجم 3" class="w-full bg-white border border-slate-200 rounded-lg px-2 py-1.5 text-xs outline-none"><input type="number" id="fwd3-num" min="1" max="99" placeholder="#" class="w-14 bg-white border border-slate-200 rounded-lg px-1.5 py-1.5 text-xs font-bold outline-none"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 bg-noor-maroon hover:bg-noor-maroonDark text-white font-black rounded-xl shadow-md transition">
+                    حفظ التشكيلة الأساسية
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة بطولة يدوياً -->
+    <div id="add-tournament-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden my-6 fade-in">
+            <div class="bg-gradient-to-l from-noor-dark to-noor-navy text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="text-lg font-black">إضافة بطولة يدوياً</h3>
+                <button onclick="closeAddTournamentModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitNewTournament(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-600 mb-1">اسم البطولة <span class="text-rose-500">*</span></label>
+                    <input type="text" id="new-tour-title" required placeholder="أدخل اسم البطولة..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">الحالة</label>
+                        <select id="new-tour-status" onchange="toggleTournamentFields()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold outline-none">
+                            <option value="upcoming">قادمة</option>
+                            <option value="past">سابقة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">الفئة</label>
+                        <select id="new-tour-age" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold outline-none">
+                            <option value="الكبار">الكبار</option>
+                            <option value="2008-2009-2010">2008-2009-2010</option>
+                            <option value="2011-2012">2011-2012</option>
+                            <option value="2013-2014-2015">2013-2014-2015</option>
+                            <option value="2015-2016">2015-2016</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">المكان / الملعب</label>
+                        <input type="text" id="new-tour-location" placeholder="اسم الملعب أو المدينة..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-slate-600 mb-1">التاريخ</label>
+                        <input type="date" id="new-tour-date" value="2026-12-16" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold outline-none">
+                    </div>
+                </div>
+                <div id="tour-upcoming-extra">
+                    <label class="block text-xs font-extrabold text-slate-600 mb-1">عدد الفرق المشاركة</label>
+                    <input type="number" id="new-tour-teams" min="2" value="8" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold outline-none">
+                </div>
+                <div id="tour-past-extra" class="hidden space-y-2">
+                    <label class="block text-xs font-extrabold text-slate-600 mb-1">الإنجاز / المركز</label>
+                    <input type="text" id="new-tour-achievement" placeholder="مثال: المركز الأول..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm outline-none">
+                    <label class="inline-flex items-center gap-2 text-xs font-extrabold text-slate-700">
+                        <input type="checkbox" id="new-tour-champion" class="rounded">
+                        <span>بطولة مُحققة (تُحسب ضمن الألقاب)</span>
+                    </label>
+                </div>
+                <button type="submit" class="w-full py-3 bg-noor-maroon hover:bg-noor-maroonDark text-white font-black rounded-xl shadow-md transition">
+                    حفظ البطولة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- التذييل -->
+    <footer class="bg-noor-dark text-slate-200 border-t-4 border-noor-maroon py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-noor-maroon"></span>
+                <p class="text-sm font-extrabold text-white">فريق النور الرياضي (1416هـ) — منصة إحصائيات كرة القدم (الكبار + 2008 - 2016)</p>
+            </div>
+            <p class="text-xs text-slate-300 font-bold">المعلومات مأخوذة من تاريخ 16 ديسمبر 2026 • جميع البيانات المعروضة مخصصة لكرة القدم</p>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- البيانات ومنطق التطبيق (كرة القدم فقط) -->
+    <!-- ========================================================= -->
+    <script>
+        const AGE_GROUPS = ['الكبار', '2008-2009-2010', '2011-2012', '2013-2014-2015', '2015-2016'];
+        const MANUAL_DATA_STORAGE_KEY = 'al_noor_manual_data_v1';
+        const LOGO_STORAGE_KEY = 'al_noor_original_logo_v1';
+        const OWNER_UNLOCKED_KEY = 'al_noor_owner_unlocked_v1';
+        const OWNER_PASSCODE = '0593090339';
+
+        function itemMatchesGroup(itemAge, group) {
+            if (group === 'all') return true;
+            if (itemAge === group) return true;
+            const n = Number(itemAge);
+            if (Number.isNaN(n)) return false;
+            if (group === '2008-2009-2010') return n === 2008 || n === 2009 || n === 2010;
+            if (group === '2011-2012') return n === 2011 || n === 2012;
+            if (group === '2013-2014-2015') return n === 2013 || n === 2014 || n === 2015;
+            if (group === '2015-2016') return n === 2015 || n === 2016;
+            return false;
+        }
+
+        let MATCHES_DATA = [];
+        let PLAYERS_DATA = [];
+        let TOURNAMENTS_DATA = [];
+        let LINEUPS_DATA = {};
+
+        function saveManualData() {
+            try {
+                localStorage.setItem(MANUAL_DATA_STORAGE_KEY, JSON.stringify({
+                    matches: MATCHES_DATA,
+                    players: PLAYERS_DATA,
+                    tournaments: TOURNAMENTS_DATA,
+                    lineups: LINEUPS_DATA
+                }));
+            } catch (err) {
+                console.warn('Manual data save warning:', err);
+            }
+        }
+
+        function loadManualData() {
+            try {
+                const raw = localStorage.getItem(MANUAL_DATA_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.matches)) MATCHES_DATA = parsed.matches;
+                if (Array.isArray(parsed.players)) PLAYERS_DATA = parsed.players;
+                if (Array.isArray(parsed.tournaments)) TOURNAMENTS_DATA = parsed.tournaments;
+                if (parsed.lineups && typeof parsed.lineups === 'object') LINEUPS_DATA = parsed.lineups;
+            } catch (err) {
+                console.warn('Manual data load warning:', err);
+            }
+        }
+
+        // حالة الفلاتر الحالية
+        const state = {
+            selectedAge: 'all',
+            activeSection: 'overview',
+            activeMatchId: null,
+            isOwner: false
+        };
+
+        function isOwnerMode() {
+            return Boolean(state.isOwner);
+        }
+
+        function applyOwnerModeUI() {
+            const btn = document.getElementById('owner-mode-btn');
+
+            if (btn) {
+                if (state.isOwner) {
+                    btn.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-600 text-white border border-emerald-300 font-bold hover:bg-emerald-700 transition';
+                    btn.title = 'إغلاق وضع المالك';
+                } else {
+                    btn.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-white/15 text-white border border-white/25 font-bold hover:bg-white/25 transition';
+                    btn.title = 'تأسس 1416هـ';
+                }
+            }
+
+            // إخفاء أو إظهار أزرار وعناصر التعديل للزوار
+            const editSelectors = [
+                'button[onclick="openAddMatchModal()"]',
+                'button[onclick="openAddPlayerModal()"]',
+                'button[onclick="openEditLineupModal()"]',
+                'button[onclick="openAddTournamentModal()"]',
+                'button[onclick="toggleMatchLineupEditor()"]',
+                '#modal-match-lineup-form',
+                'form[onsubmit="addMatchTimelineEvent(event)"]',
+                'label[title="رفع أو استبدال صورة الشعار"]',
+                'label[title="تغيير صورة اللاعب"]',
+                'button[title="حذف اللاعب"]',
+                'button[title="حذف الحدث"]'
+            ];
+
+            editSelectors.forEach(sel => {
+                document.querySelectorAll(sel).forEach(el => {
+                    el.classList.toggle('hidden', !state.isOwner);
+                });
+            });
+        }
+
+        window.toggleOwnerMode = function() {
+            if (state.isOwner) {
+                state.isOwner = false;
+                try {
+                    sessionStorage.removeItem(OWNER_UNLOCKED_KEY);
+                } catch (err) {}
+                applyOwnerModeUI();
+                return;
+            }
+            const modal = document.getElementById('owner-passcode-modal');
+            const input = document.getElementById('owner-passcode-input');
+            const errEl = document.getElementById('owner-passcode-error');
+            if (errEl) errEl.classList.add('hidden');
+            if (input) input.value = '';
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => input?.focus(), 50);
+            }
+        };
+
+        window.closeOwnerPasscodeModal = function() {
+            const modal = document.getElementById('owner-passcode-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        };
+
+        window.verifyOwnerPasscode = function(e) {
+            e.preventDefault();
+            const input = document.getElementById('owner-passcode-input');
+            const errEl = document.getElementById('owner-passcode-error');
+            const entered = (input?.value || '').trim();
+            if (entered === OWNER_PASSCODE) {
+                state.isOwner = true;
+                try {
+                    sessionStorage.setItem(OWNER_UNLOCKED_KEY, '1');
+                } catch (err) {}
+                closeOwnerPasscodeModal();
+                applyOwnerModeUI();
+            } else if (errEl) {
+                errEl.classList.remove('hidden');
+            }
+        };
+
+        window.uploadClubLogo = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                try {
+                    localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
+                } catch (err) {
+                    console.warn('Logo storage warning:', err);
+                }
+                applySavedClubLogo(dataUrl);
+            };
+            reader.readAsDataURL(file);
+        };
+
+        function applySavedClubLogo(customDataUrl) {
+            const imgEl = document.getElementById('club-exact-logo-img');
+            if (!imgEl) return;
+            const saved = customDataUrl || localStorage.getItem(LOGO_STORAGE_KEY);
+            if (saved) {
+                imgEl.src = saved;
+            }
+        }
+
+        function renderFilters() {
+            const ageContainer = document.getElementById('age-filter-container');
+            const allBtnClass = state.selectedAge === 'all'
+                ? 'bg-noor-maroon text-white shadow-sm border-noor-maroon'
+                : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-200';
+            let ageHtml = `<button onclick="setAgeFilter('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition whitespace-nowrap ${allBtnClass}">الكل</button>`;
+
+            AGE_GROUPS.forEach(age => {
+                const isActive = state.selectedAge === age;
+                const cls = isActive
+                    ? 'bg-noor-maroon text-white shadow-sm border-noor-maroon'
+                    : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-200';
+                const valArg = typeof age === 'string' ? `'${age}'` : age;
+                ageHtml += `<button onclick="setAgeFilter(${valArg})" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition whitespace-nowrap ${cls}">${age}</button>`;
+            });
+            ageContainer.innerHTML = ageHtml;
+
+            const ageLabel = state.selectedAge === 'all' ? 'جميع الفئات (الكبار + 2008 - 2016)' : `فئة ${state.selectedAge}`;
+            document.getElementById('active-filter-summary').textContent = `كرة القدم • ${ageLabel}`;
+        }
+
+        window.setAgeFilter = function(age) {
+            state.selectedAge = age;
+            renderFilters();
+            updateAllViews();
+        };
+
+        window.switchSection = function(sectionName) {
+            const targetSection = document.getElementById(`section-${sectionName}`);
+            if (!targetSection) return;
+
+            state.activeSection = sectionName;
+            document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
+            targetSection.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-200 hover:text-white whitespace-nowrap';
+            });
+            const activeBtn = document.getElementById(`nav-${sectionName}`);
+            if (activeBtn) {
+                activeBtn.className = 'nav-btn flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-noor-maroon text-white shadow-sm whitespace-nowrap';
+            }
+        };
+
+        function getFilteredMatches() {
+            return MATCHES_DATA.filter(m => itemMatchesGroup(m.age, state.selectedAge));
+        }
+
+        function init() {
+            try {
+                state.isOwner = sessionStorage.getItem(OWNER_UNLOCKED_KEY) === '1';
+            } catch (err) {}
+            loadManualData();
+            applySavedClubLogo();
+            renderFilters();
+            updateAllViews();
+        }
+
+        function getFilteredTournaments() {
+            return TOURNAMENTS_DATA.filter(t => state.selectedAge === 'all' || t.ages.some(a => itemMatchesGroup(a, state.selectedAge)));
+        }
+
+        function updateAllViews() {
+            updateKPIs();
+            renderAgeCards();
+            renderMatchesList();
+            renderScorersTable();
+            renderPlayersGrid();
+            renderLineups();
+            renderTournaments();
+            applyOwnerModeUI();
+        }
+
+        function getLineupForAge(age) {
+            if (LINEUPS_DATA[age]) return LINEUPS_DATA[age];
+            return {
+                formation: '3 - 2 - 3',
+                coach: 'لم يُحدد بعد',
+                gk: { name: 'الحارس', num: 1 },
+                def: [{ name: 'مدافع 1', num: 2 }, { name: 'مدافع 2', num: 3 }, { name: 'مدافع 3', num: 4 }],
+                mid: [{ name: 'وسط 1', num: 6 }, { name: 'وسط 2', num: 8 }],
+                fwd: [{ name: 'مهاجم 1', num: 7 }, { name: 'مهاجم 2', num: 9 }, { name: 'مهاجم 3', num: 11 }]
+            };
+        }
+
+        window.openEditLineupModal = function() {
+            if (!isOwnerMode()) {
+                window.toggleOwnerMode();
+                return;
+            }
+            const targetAge = state.selectedAge === 'all' ? 'الكبار' : state.selectedAge;
+            document.getElementById('lineup-edit-age').value = targetAge;
+            loadLineupFormValues();
+            const modal = document.getElementById('edit-lineup-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeEditLineupModal = function() {
+            const modal = document.getElementById('edit-lineup-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.loadLineupFormValues = function() {
+            const age = document.getElementById('lineup-edit-age').value;
+            const l = getLineupForAge(age);
+            document.getElementById('lineup-edit-coach').value = l.coach === 'لم يُحدد بعد' ? '' : l.coach;
+            document.getElementById('gk-name').value = l.gk.name === 'الحارس' ? '' : l.gk.name;
+            document.getElementById('gk-num').value = l.gk.num;
+            ['def1', 'def2', 'def3'].forEach((k, idx) => {
+                document.getElementById(`${k}-name`).value = l.def[idx]?.name?.startsWith('مدافع ') ? '' : (l.def[idx]?.name || '');
+                document.getElementById(`${k}-num`).value = l.def[idx]?.num || (idx + 2);
+            });
+            ['mid1', 'mid2'].forEach((k, idx) => {
+                document.getElementById(`${k}-name`).value = l.mid[idx]?.name?.startsWith('وسط ') ? '' : (l.mid[idx]?.name || '');
+                document.getElementById(`${k}-num`).value = l.mid[idx]?.num || (idx === 0 ? 6 : 8);
+            });
+            ['fwd1', 'fwd2', 'fwd3'].forEach((k, idx) => {
+                document.getElementById(`${k}-name`).value = l.fwd[idx]?.name?.startsWith('مهاجم ') ? '' : (l.fwd[idx]?.name || '');
+                document.getElementById(`${k}-num`).value = l.fwd[idx]?.num || (idx === 0 ? 7 : idx === 1 ? 9 : 11);
+            });
+        };
+
+        window.submitLineupUpdate = function(e) {
+            e.preventDefault();
+            const age = document.getElementById('lineup-edit-age').value;
+            LINEUPS_DATA[age] = {
+                formation: '3 - 2 - 3',
+                coach: document.getElementById('lineup-edit-coach').value.trim() || 'لم يُحدد بعد',
+                gk: {
+                    name: document.getElementById('gk-name').value.trim() || 'الحارس',
+                    num: Number(document.getElementById('gk-num').value) || 1
+                },
+                def: [1, 2, 3].map(i => ({
+                    name: document.getElementById(`def${i}-name`).value.trim() || `مدافع ${i}`,
+                    num: Number(document.getElementById(`def${i}-num`).value) || (i + 1)
+                })),
+                mid: [1, 2].map(i => ({
+                    name: document.getElementById(`mid${i}-name`).value.trim() || `وسط ${i}`,
+                    num: Number(document.getElementById(`mid${i}-num`).value) || (i === 1 ? 6 : 8)
+                })),
+                fwd: [1, 2, 3].map(i => ({
+                    name: document.getElementById(`fwd${i}-name`).value.trim() || `مهاجم ${i}`,
+                    num: Number(document.getElementById(`fwd${i}-num`).value) || (i === 1 ? 7 : i === 2 ? 9 : 11)
+                }))
+            };
+            saveManualData();
+            closeEditLineupModal();
+            renderLineups();
+        };
+
+        function renderLineups() {
+            const container = document.getElementById('lineup-pitch-container');
+            const badge = document.getElementById('lineup-formation-badge');
+            if (!container) return;
+
+            const activeAge = state.selectedAge === 'all' ? 'الكبار' : state.selectedAge;
+            const lineup = getLineupForAge(activeAge);
+            if (badge) badge.textContent = `فئة ${activeAge} • 9 لاعبين • الخطة: ${lineup.formation}`;
+
+            const playerNode = (p, roleClass = 'bg-noor-maroon border-white') => `
+                <div class="flex flex-col items-center gap-1 group">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full ${roleClass} border-2 text-white font-black text-xs sm:text-sm flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+                        ${p.num}
+                    </div>
+                    <span class="bg-noor-dark/85 text-white text-[10px] sm:text-xs font-extrabold px-2 py-0.5 rounded-lg whitespace-nowrap backdrop-blur-sm border border-white/15">
+                        ${p.name}
+                    </span>
+                </div>
+            `;
+
+            container.innerHTML = `
+                <div class="bg-gradient-to-b from-emerald-700 via-emerald-600 to-emerald-700 rounded-3xl p-4 sm:p-8 border-4 border-white/90 shadow-xl relative overflow-hidden">
+                    <div class="absolute inset-4 border-2 border-white/30 rounded-2xl pointer-events-none"></div>
+                    <div class="absolute top-1/2 left-4 right-4 h-0.5 bg-white/30 -translate-y-1/2 pointer-events-none"></div>
+                    <div class="absolute top-1/2 left-1/2 w-24 h-24 sm:w-32 sm:h-32 border-2 border-white/30 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+                    <div class="relative z-10 flex flex-col justify-between gap-8 sm:gap-10 py-4 min-h-[460px] sm:min-h-[540px]">
+                        <div class="flex items-center justify-around px-2 sm:px-10">
+                            ${lineup.fwd.map(p => playerNode(p, 'bg-noor-maroon border-white')).join('')}
+                        </div>
+                        <div class="flex items-center justify-around px-4 sm:px-14">
+                            ${lineup.mid.map(p => playerNode(p, 'bg-noor-navy border-noor-silver')).join('')}
+                        </div>
+                        <div class="flex items-center justify-between px-1 sm:px-8">
+                            ${lineup.def.map(p => playerNode(p, 'bg-noor-dark border-white/90')).join('')}
+                        </div>
+                        <div class="flex items-center justify-center">
+                            ${playerNode(lineup.gk, 'bg-amber-500 border-white text-noor-dark')}
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 bg-white rounded-2xl p-4 border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold text-slate-700">
+                    <span><i class="fa-solid fa-user-tie text-noor-navy ml-1.5"></i>المدرب المسؤول: <strong class="text-noor-dark">${lineup.coach}</strong></span>
+                    <span class="text-slate-500">اختر أي فئة من الأعلى لعرض تشكيلتها الأساسية</span>
+                </div>
+            `;
+        }
+
+        function updateKPIs() {
+            const matches = getFilteredMatches();
+            const total = matches.length;
+            const wins = matches.filter(m => m.result === 'win').length;
+            const winRate = total > 0 ? Math.round((wins / total) * 100) : 0;
+            const titles = getFilteredTournaments().filter(t => t.status === 'past' && t.isChampion).length;
+
+            document.getElementById('kpi-total-matches').textContent = total;
+            document.getElementById('kpi-total-wins').textContent = wins;
+            document.getElementById('kpi-win-rate').textContent = `${winRate}%`;
+            document.getElementById('kpi-total-titles').textContent = titles;
+        }
+
+        function renderAgeCards() {
+            const grid = document.getElementById('age-cards-grid');
+            const agesToDisplay = state.selectedAge === 'all' ? AGE_GROUPS : [state.selectedAge];
+
+            grid.innerHTML = agesToDisplay.map(age => {
+                const matches = MATCHES_DATA.filter(m => itemMatchesGroup(m.age, age));
+                const total = matches.length;
+                const wins = matches.filter(m => m.result === 'win').length;
+                const draws = matches.filter(m => m.result === 'draw').length;
+                const losses = matches.filter(m => m.result === 'loss').length;
+                const winRate = total > 0 ? Math.round((wins / total) * 100) : 0;
+
+                return `
+                    <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="px-3 h-12 rounded-2xl bg-gradient-to-br from-noor-navy to-noor-maroon text-white flex items-center justify-center font-black text-xs sm:text-sm shadow-sm shrink-0">
+                                    ${age}
+                                </div>
+                                <div>
+                                    <h3 class="font-black text-slate-800 text-base sm:text-lg">فئة ${age}</h3>
+                                    <p class="text-xs text-noor-maroon font-bold mt-0.5"><i class="fa-solid fa-futbol ml-1"></i>كرة القدم</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-black px-3 py-1 rounded-xl ${winRate >= 60 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-noor-maroon'}">
+                                ${winRate}% فوز
+                            </span>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                                <span class="text-slate-600">نسبة الفوز</span>
+                                <span class="text-noor-dark font-black">${total} مباراة</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-l from-noor-maroon to-noor-navy rounded-full transition-all duration-500" style="width: ${winRate}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                            <div class="bg-emerald-50/70 rounded-xl py-2 border border-emerald-100">
+                                <span class="block text-[11px] font-bold text-emerald-700">فوز</span>
+                                <span class="font-black text-emerald-800 text-base">${wins}</span>
+                            </div>
+                            <div class="bg-amber-50/70 rounded-xl py-2 border border-amber-100">
+                                <span class="block text-[11px] font-bold text-amber-700">تعادل</span>
+                                <span class="font-black text-amber-800 text-base">${draws}</span>
+                            </div>
+                            <div class="bg-rose-50/70 rounded-xl py-2 border border-rose-100">
+                                <span class="block text-[11px] font-bold text-rose-700">خسارة</span>
+                                <span class="font-black text-rose-800 text-base">${losses}</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openAgeMatches('${age}')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-noor-navy text-slate-700 hover:text-white text-xs font-extrabold transition flex items-center justify-center gap-1.5">
+                            <span>عرض مباريات وإحصائيات ${age}</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.openAgeMatches = function(age) {
+            state.selectedAge = age;
+            renderFilters();
+            updateAllViews();
+            switchSection('matches');
+        };
+
+        window.renderMatchesList = function() {
+            const container = document.getElementById('matches-list-container');
+            const q = (document.getElementById('match-search-input')?.value || '').trim().toLowerCase();
+            let list = getFilteredMatches().filter(m => m.isMain);
+
+            if (q) {
+                list = list.filter(m =>
+                    m.opponent.toLowerCase().includes(q) ||
+                    m.tournament.toLowerCase().includes(q) ||
+                    m.sport.toLowerCase().includes(q)
+                );
+            }
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-slate-200 text-slate-500 font-bold">لم يتم إدخال مباريات رئيسية بعد. اضغط على «إضافة مباراة رئيسية» لإدخال البيانات يدوياً.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(m => {
+                const badge = m.result === 'win'
+                    ? { text: 'فوز', cls: 'bg-emerald-100 text-emerald-800' }
+                    : m.result === 'draw'
+                        ? { text: 'تعادل', cls: 'bg-amber-100 text-amber-800' }
+                        : { text: 'خسارة', cls: 'bg-rose-100 text-rose-800' };
+
+                return `
+                    <div onclick="openMatchModal('${m.id}')" class="cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-noor-navy/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                            <span class="px-3 py-1 rounded-xl bg-noor-navy text-amber-300 text-xs font-black">فئة ${m.age}</span>
+                            <span class="px-2.5 py-1 rounded-xl bg-blue-50 text-noor-navy text-xs font-extrabold">${m.sport}</span>
+                            <span class="text-xs text-slate-400 font-bold"><i class="fa-regular fa-calendar ml-1"></i>${m.date}</span>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-4 font-black text-slate-800 text-base sm:text-lg">
+                            <span>نادي النور</span>
+                            <span class="px-3.5 py-1 rounded-xl bg-slate-100 text-noor-dark tracking-wider">${m.noorScore} - ${m.oppScore}</span>
+                            <span>${m.opponent}</span>
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-3 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
+                            <span class="text-xs font-black px-3 py-1 rounded-full ${badge.cls}">${badge.text}</span>
+                            <span class="text-xs font-extrabold text-noor-navy bg-slate-100 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                                <span>الإحصائيات</span>
+                                <i class="fa-solid fa-chart-bar"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        function renderScorersTable() {
+            const tbody = document.getElementById('scorers-table-body');
+            if (!tbody) return;
+            const list = PLAYERS_DATA
+                .filter(p => itemMatchesGroup(p.age, state.selectedAge) && p.goals > 0)
+                .sort((a, b) => b.goals - a.goals);
+
+            const totalGoals = list.reduce((sum, p) => sum + (Number(p.goals) || 0), 0);
+            const badge = document.getElementById('scorers-total-goals-badge');
+            if (badge) badge.textContent = `إجمالي الأهداف: ${totalGoals}`;
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 px-4 text-center text-slate-400">لا يوجد هدافون مسجلون في هذه الفئة حالياً.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map((p, index) => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-3.5 px-4 font-black text-noor-navy">#${index + 1}</td>
+                    <td class="py-3.5 px-4 font-black text-slate-800">${p.name}</td>
+                    <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-extrabold">${p.age}</span></td>
+                    <td class="py-3.5 px-4 text-slate-500">${p.position}</td>
+                    <td class="py-3.5 px-4 text-center"><span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-800 font-black">${p.goals}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPlayersGrid() {
+            const sectionsContainer = document.getElementById('players-sections-container');
+            if (!sectionsContainer) return;
+
+            const agesToRender = state.selectedAge === 'all' ? AGE_GROUPS : [state.selectedAge];
+
+            sectionsContainer.innerHTML = agesToRender.map(age => {
+                const agePlayers = PLAYERS_DATA.filter(p => itemMatchesGroup(p.age, age));
+                const cardsHtml = agePlayers.length === 0
+                    ? `<div class="col-span-full bg-white rounded-2xl p-6 text-center border border-dashed border-slate-300 text-slate-400 text-xs font-bold">لا يوجد لاعبون مضافون في فئة ${age} بعد.</div>`
+                    : agePlayers.map(p => {
+                        const avatarHtml = p.photo
+                            ? `<img src="${p.photo}" alt="${p.name}" class="w-16 h-16 rounded-2xl object-cover border border-slate-200">`
+                            : `<div class="w-16 h-16 rounded-2xl bg-noor-navy text-white flex items-center justify-center font-black text-xl">${p.number || '#'}</div>`;
+
+                        return `
+                            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="relative shrink-0">
+                                        ${avatarHtml}
+                                        <label title="تغيير صورة اللاعب" class="cursor-pointer absolute -bottom-1.5 -left-1.5 w-7 h-7 rounded-full bg-noor-maroon text-white flex items-center justify-center text-xs shadow">
+                                            <i class="fa-solid fa-camera"></i>
+                                            <input type="file" accept="image/*" class="hidden" onchange="updatePlayerPhoto(event, '${p.id}')">
+                                        </label>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h4 class="font-black text-slate-800 text-sm truncate">${p.name}</h4>
+                                        <p class="text-xs text-slate-500 font-bold mt-0.5">${p.position} • رقم ${p.number || '-'}</p>
+                                        <span class="inline-block mt-1 text-[11px] font-extrabold bg-amber-50 text-amber-800 px-2 py-0.5 rounded-lg">الأهداف: ${p.goals || 0}</span>
+                                    </div>
+                                </div>
+                                <button onclick="deletePlayer('${p.id}')" title="حذف اللاعب" class="w-8 h-8 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center text-xs shrink-0 transition">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        `;
+                    }).join('');
+
+                return `
+                    <div class="bg-slate-100/70 rounded-3xl p-4 sm:p-5 border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-base sm:text-lg font-black text-noor-dark flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-noor-maroon"></span>
+                                <span>لاعبو فئة ${age}</span>
+                            </h3>
+                            <span class="text-xs font-extrabold bg-white text-noor-navy px-3 py-1 rounded-xl border border-slate-200">${agePlayers.length} لاعب</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                            ${cardsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.openAddPlayerModal = function() {
+            if (!isOwnerMode()) {
+                window.toggleOwnerMode();
+                return;
+            }
+            const sel = document.getElementById('new-player-age');
+            if (sel && state.selectedAge !== 'all') sel.value = state.selectedAge;
+            const modal = document.getElementById('add-player-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeAddPlayerModal = function() {
+            const modal = document.getElementById('add-player-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.submitNewPlayer = function(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-player-name').value.trim();
+            const age = document.getElementById('new-player-age').value;
+            const number = Number(document.getElementById('new-player-number').value) || 0;
+            const position = document.getElementById('new-player-position').value;
+            const goals = Number(document.getElementById('new-player-goals').value) || 0;
+            const file = document.getElementById('new-player-photo')?.files?.[0];
+
+            const savePlayer = (photoData) => {
+                PLAYERS_DATA.unshift({
+                    id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    name,
+                    age,
+                    number,
+                    position,
+                    goals,
+                    photo: photoData || ''
+                });
+                saveManualData();
+                closeAddPlayerModal();
+                e.target.reset();
+                updateAllViews();
+            };
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => savePlayer(ev.target.result);
+                reader.readAsDataURL(file);
+            } else {
+                savePlayer('');
+            }
+        };
+
+        window.updatePlayerPhoto = function(event, playerId) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const player = PLAYERS_DATA.find(p => p.id === playerId);
+                if (player) {
+                    player.photo = ev.target.result;
+                    saveManualData();
+                    renderPlayersGrid();
+                }
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.deletePlayer = function(playerId) {
+            PLAYERS_DATA = PLAYERS_DATA.filter(p => p.id !== playerId);
+            saveManualData();
+            updateAllViews();
+        };
+
+        window.openAddMatchModal = function() {
+            if (!isOwnerMode()) {
+                window.toggleOwnerMode();
+                return;
+            }
+            const sel = document.getElementById('new-match-age');
+            if (sel && state.selectedAge !== 'all') sel.value = state.selectedAge;
+            const modal = document.getElementById('add-match-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeAddMatchModal = function() {
+            const modal = document.getElementById('add-match-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.submitNewMatch = function(e) {
+            e.preventDefault();
+            const age = document.getElementById('new-match-age').value;
+            const result = document.getElementById('new-match-result').value;
+            const opponent = document.getElementById('new-match-opponent').value.trim();
+            const noorScore = Number(document.getElementById('new-match-noor-score').value) || 0;
+            const oppScore = Number(document.getElementById('new-match-opp-score').value) || 0;
+            const date = document.getElementById('new-match-date').value || '2026-12-16';
+            const tournament = document.getElementById('new-match-tournament').value.trim() || 'مباراة رئيسية';
+            const mvp = document.getElementById('new-match-mvp').value.trim() || 'لم يُحدد';
+
+            MATCHES_DATA.unshift({
+                id: 'm_' + Date.now(),
+                age,
+                sport: 'كرة القدم',
+                opponent,
+                noorScore,
+                oppScore,
+                result,
+                date,
+                tournament,
+                mvp,
+                isMain: true,
+                timeline: [],
+                matchLineup: {
+                    formation: '3 - 2 - 3',
+                    coach: '',
+                    players: []
+                },
+                stats: []
+            });
+
+            saveManualData();
+            closeAddMatchModal();
+            e.target.reset();
+            updateAllViews();
+        };
+
+        window.openAddTournamentModal = function() {
+            if (!isOwnerMode()) {
+                window.toggleOwnerMode();
+                return;
+            }
+            const sel = document.getElementById('new-tour-age');
+            if (sel && state.selectedAge !== 'all') sel.value = state.selectedAge;
+            toggleTournamentFields();
+            const modal = document.getElementById('add-tournament-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeAddTournamentModal = function() {
+            const modal = document.getElementById('add-tournament-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.toggleTournamentFields = function() {
+            const status = document.getElementById('new-tour-status').value;
+            document.getElementById('tour-upcoming-extra').classList.toggle('hidden', status !== 'upcoming');
+            document.getElementById('tour-past-extra').classList.toggle('hidden', status !== 'past');
+        };
+
+        window.submitNewTournament = function(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-tour-title').value.trim();
+            const status = document.getElementById('new-tour-status').value;
+            const age = document.getElementById('new-tour-age').value;
+            const location = document.getElementById('new-tour-location').value.trim() || 'ملعب فريق النور';
+            const date = document.getElementById('new-tour-date').value || '2026-12-16';
+            const teamsCount = Number(document.getElementById('new-tour-teams').value) || 8;
+            const achievement = document.getElementById('new-tour-achievement').value.trim() || 'مشاركة';
+            const isChampion = document.getElementById('new-tour-champion').checked;
+
+            TOURNAMENTS_DATA.unshift({
+                id: 't_' + Date.now(),
+                status,
+                title,
+                sport: 'كرة القدم',
+                ages: [age],
+                date,
+                location,
+                teamsCount,
+                achievement,
+                isChampion: status === 'past' ? isChampion : false
+            });
+
+            saveManualData();
+            closeAddTournamentModal();
+            e.target.reset();
+            updateAllViews();
+        };
+
+        function renderTournaments() {
+            const list = getFilteredTournaments();
+            const upcoming = list.filter(t => t.status === 'upcoming');
+            const past = list.filter(t => t.status === 'past');
+
+            document.getElementById('upcoming-count-badge').textContent = `${upcoming.length} بطولات`;
+            document.getElementById('past-count-badge').textContent = `${past.length} بطولات`;
+
+            const upGrid = document.getElementById('upcoming-tournaments-grid');
+            upGrid.innerHTML = upcoming.length === 0
+                ? `<div class="col-span-full bg-white rounded-3xl p-8 text-center border border-slate-200 text-slate-400 font-bold">لم يتم إضافة بطولات قادمة بعد.</div>`
+                : upcoming.map(t => `
+                    <div class="bg-white rounded-3xl p-5 border-2 border-emerald-100 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">قادمة</span>
+                            <span class="text-xs font-extrabold text-noor-navy bg-blue-50 px-2.5 py-1 rounded-lg">${t.sport}</span>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-slate-800 text-lg leading-snug">${t.title}</h3>
+                            <p class="text-xs text-slate-500 font-bold mt-2"><i class="fa-solid fa-location-dot text-emerald-600 ml-1.5"></i>${t.location}</p>
+                            <p class="text-xs text-slate-500 font-bold mt-1"><i class="fa-regular fa-calendar text-noor-navy ml-1.5"></i>تاريخ الانطلاق: ${t.date}</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="font-bold text-slate-600">الفئات: <strong class="text-noor-navy">${t.ages.join('، ')}</strong></span>
+                            <span class="font-black text-emerald-700">${t.teamsCount} فريق</span>
+                        </div>
+                    </div>
+                `).join('');
+
+            const pastGrid = document.getElementById('past-tournaments-grid');
+            pastGrid.innerHTML = past.length === 0
+                ? `<div class="col-span-full bg-white rounded-3xl p-8 text-center border border-slate-200 text-slate-400 font-bold">لم يتم إضافة بطولات سابقة بعد.</div>`
+                : past.map(t => `
+                    <div class="bg-white rounded-3xl p-5 border ${t.isChampion ? 'border-amber-400 bg-amber-50/20' : 'border-slate-200'} shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black px-3 py-1 rounded-full ${t.isChampion ? 'bg-amber-400 text-noor-dark' : 'bg-slate-200 text-slate-700'}">
+                                ${t.isChampion ? '<i class="fa-solid fa-crown ml-1"></i>بطولة مُحققة' : 'مشاركة'}
+                            </span>
+                            <span class="text-xs font-extrabold text-noor-navy bg-blue-50 px-2.5 py-1 rounded-lg">${t.sport}</span>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-slate-800 text-lg leading-snug">${t.title}</h3>
+                            <p class="text-xs text-emerald-700 font-extrabold mt-2"><i class="fa-solid fa-award ml-1.5"></i>${t.achievement}</p>
+                            <p class="text-xs text-slate-500 font-bold mt-1"><i class="fa-regular fa-calendar ml-1.5"></i>${t.date} • ${t.location}</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 text-xs font-bold text-slate-600">
+                            الفئات المشاركة: <strong class="text-noor-navy">${t.ages.join('، ')}</strong>
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        window.openMatchModal = function(matchId) {
+            const m = MATCHES_DATA.find(item => item.id === matchId);
+            if (!m) return;
+            state.activeMatchId = matchId;
+
+            if (!Array.isArray(m.timeline)) m.timeline = [];
+            if (!m.matchLineup || typeof m.matchLineup !== 'object') {
+                m.matchLineup = { formation: '3 - 2 - 3', coach: '', players: [] };
+            }
+
+            document.getElementById('modal-match-meta').textContent = `فئة ${m.age} • ${m.sport}`;
+            document.getElementById('modal-noor-age').textContent = `فئة ${m.age}`;
+            document.getElementById('modal-opponent-name').textContent = m.opponent;
+            document.getElementById('modal-match-score').textContent = `${m.noorScore} - ${m.oppScore}`;
+            document.getElementById('modal-tournament').textContent = m.tournament;
+            document.getElementById('modal-mvp').textContent = m.mvp;
+            document.getElementById('modal-date').textContent = m.date;
+
+            const badgeEl = document.getElementById('modal-match-result-badge');
+            if (m.result === 'win') {
+                badgeEl.textContent = 'فوز نادي النور';
+                badgeEl.className = 'inline-block mt-2 text-xs font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+            } else if (m.result === 'draw') {
+                badgeEl.textContent = 'تعادل';
+                badgeEl.className = 'inline-block mt-2 text-xs font-black px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+            } else {
+                badgeEl.textContent = 'خسارة';
+                badgeEl.className = 'inline-block mt-2 text-xs font-black px-3 py-1 rounded-full bg-rose-100 text-rose-800';
+            }
+
+            const barsContainer = document.getElementById('modal-stats-bars');
+            const statsList = (m.stats || []).filter(st => st.label !== 'الاستحواذ');
+            barsContainer.innerHTML = statsList.length === 0
+                ? `<p class="text-xs text-slate-400 font-bold bg-slate-50 p-3.5 rounded-xl border border-dashed border-slate-200 text-center">لا توجد إحصائيات إضافية مسجلة لهذه المباراة.</p>`
+                : statsList.map(st => {
+                    const total = (st.noor + st.opp) || 1;
+                    const noorPct = Math.round((st.noor / total) * 100);
+                    const oppPct = 100 - noorPct;
+                    return `
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs font-extrabold">
+                                <span class="text-noor-navy">${st.noor}${st.unit}</span>
+                                <span class="text-slate-600">${st.label}</span>
+                                <span class="text-slate-500">${st.opp}${st.unit}</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden flex">
+                                <div class="h-full bg-noor-navy" style="width: ${noorPct}%"></div>
+                                <div class="h-full bg-slate-400" style="width: ${oppPct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            renderMatchTimeline(m);
+            renderMatchLineupBox(m);
+            toggleMatchLineupEditor(false);
+
+            const modal = document.getElementById('match-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        function renderMatchTimeline(m) {
+            const listEl = document.getElementById('modal-timeline-list');
+            const countEl = document.getElementById('modal-timeline-count');
+            const events = Array.isArray(m.timeline) ? m.timeline : [];
+            if (countEl) countEl.textContent = `${events.length} أحداث`;
+            if (!listEl) return;
+
+            if (events.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 font-bold bg-white p-3.5 rounded-xl border border-dashed border-slate-200 text-center">لم تُسجل أحداث في الخط الزمني لهذه المباراة بعد.</p>`;
+                return;
+            }
+
+            const typeMeta = {
+                goal: { label: 'هدف للنور', icon: 'fa-futbol', badge: 'bg-emerald-100 text-emerald-800' },
+                opp_goal: { label: 'هدف للخصم', icon: 'fa-futbol', badge: 'bg-rose-100 text-rose-800' },
+                yellow: { label: 'بطاقة صفراء', icon: 'fa-square', badge: 'bg-amber-100 text-amber-800' },
+                red: { label: 'بطاقة حمراء', icon: 'fa-square', badge: 'bg-red-100 text-red-800' },
+                sub: { label: 'تبديل', icon: 'fa-right-left', badge: 'bg-blue-100 text-blue-800' },
+                note: { label: 'حدث', icon: 'fa-circle-info', badge: 'bg-slate-100 text-slate-700' }
+            };
+
+            listEl.innerHTML = events.map((ev, idx) => {
+                const meta = typeMeta[ev.type] || typeMeta.note;
+                return `
+                    <div class="bg-white rounded-xl p-3 border border-slate-200/80 flex items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="px-2.5 py-1 rounded-lg bg-noor-navy text-white font-black shrink-0">${ev.minute}</span>
+                            <span class="px-2 py-0.5 rounded-md font-extrabold shrink-0 ${meta.badge}">
+                                <i class="fa-solid ${meta.icon} ml-1"></i>${meta.label}
+                            </span>
+                            <span class="font-bold text-slate-800 truncate">${ev.description}</span>
+                        </div>
+                        <button type="button" onclick="deleteMatchTimelineEvent(${idx})" title="حذف الحدث" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-trash text-[11px]"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.addMatchTimelineEvent = function(e) {
+            e.preventDefault();
+            const m = MATCHES_DATA.find(item => item.id === state.activeMatchId);
+            if (!m) return;
+            if (!Array.isArray(m.timeline)) m.timeline = [];
+
+            const minute = document.getElementById('timeline-minute-input').value.trim();
+            const type = document.getElementById('timeline-type-input').value;
+            const description = document.getElementById('timeline-desc-input').value.trim();
+            if (!minute || !description) return;
+
+            m.timeline.push({ minute, type, description });
+            saveManualData();
+            document.getElementById('timeline-minute-input').value = '';
+            document.getElementById('timeline-desc-input').value = '';
+            renderMatchTimeline(m);
+        };
+
+        window.deleteMatchTimelineEvent = function(index) {
+            const m = MATCHES_DATA.find(item => item.id === state.activeMatchId);
+            if (!m || !Array.isArray(m.timeline)) return;
+            m.timeline.splice(index, 1);
+            saveManualData();
+            renderMatchTimeline(m);
+        };
+
+        function renderMatchLineupBox(m) {
+            const box = document.getElementById('modal-match-lineup-display');
+            if (!box) return;
+            const lineup = m.matchLineup || { formation: '3 - 2 - 3', coach: '', players: [] };
+            const players = Array.isArray(lineup.players) ? lineup.players : [];
+
+            const headerSummary = `
+                <div class="col-span-full flex flex-wrap items-center justify-between gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-extrabold text-noor-navy">
+                    <span>الخطة: <strong>${lineup.formation || 'غير محددة'}</strong></span>
+                    <span>المدرب: <strong>${lineup.coach || 'غير محدد'}</strong></span>
+                    <span>عدد اللاعبين: <strong>${players.length}</strong></span>
+                </div>
+            `;
+
+            if (players.length === 0) {
+                box.innerHTML = headerSummary + `<div class="col-span-full bg-white p-3.5 rounded-xl border border-dashed border-slate-200 text-center text-xs text-slate-400 font-bold">لم يتم تحديد تشكيلة النور لهذه المباراة بعد. اضغط «تعديل تشكيلة المباراة» لإدخالها.</div>`;
+                return;
+            }
+
+            box.innerHTML = headerSummary + players.map(p => `
+                <div class="bg-white rounded-xl px-3 py-2 border border-slate-200/90 flex items-center gap-2.5 text-xs">
+                    <span class="w-7 h-7 rounded-lg bg-noor-maroon text-white font-black flex items-center justify-center shrink-0">${p.num || '#'}</span>
+                    <span class="font-extrabold text-slate-800 truncate">${p.name}</span>
+                </div>
+            `).join('');
+        }
+
+        window.toggleMatchLineupEditor = function(forceShow) {
+            const form = document.getElementById('modal-match-lineup-form');
+            if (!form) return;
+            const shouldShow = typeof forceShow === 'boolean' ? forceShow : form.classList.contains('hidden');
+            form.classList.toggle('hidden', !shouldShow);
+
+            if (shouldShow) {
+                const m = MATCHES_DATA.find(item => item.id === state.activeMatchId);
+                const lineup = m?.matchLineup || { formation: '3 - 2 - 3', coach: '', players: [] };
+                document.getElementById('match-lineup-formation-input').value = lineup.formation || '3 - 2 - 3';
+                document.getElementById('match-lineup-coach-input').value = lineup.coach || '';
+                document.getElementById('match-lineup-players-textarea').value = (lineup.players || [])
+                    .map(p => (p.num ? `${p.num} - ${p.name}` : p.name))
+                    .join('\n');
+            }
+        };
+
+        window.saveMatchLineup = function(e) {
+            e.preventDefault();
+            const m = MATCHES_DATA.find(item => item.id === state.activeMatchId);
+            if (!m) return;
+
+            const formation = document.getElementById('match-lineup-formation-input').value.trim() || '3 - 2 - 3';
+            const coach = document.getElementById('match-lineup-coach-input').value.trim();
+            const lines = document.getElementById('match-lineup-players-textarea').value
+                .split('\n')
+                .map(l => l.trim())
+                .filter(Boolean);
+
+            const players = lines.map(line => {
+                const match = line.match(/^(\d{1,2})\s*[-–—:.)]\s*(.+)$/);
+                if (match) {
+                    return { num: Number(match[1]), name: match[2].trim() };
+                }
+                return { num: '', name: line };
+            });
+
+            m.matchLineup = { formation, coach, players };
+            saveManualData();
+            renderMatchLineupBox(m);
+            toggleMatchLineupEditor(false);
+        };
+
+        window.closeMatchModal = function() {
+            const modal = document.getElementById('match-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            state.activeMatchId = null;
+        };
+
+        window.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key || '').toLowerCase() === 'o') {
+                e.preventDefault();
+                window.toggleOwnerMode();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
